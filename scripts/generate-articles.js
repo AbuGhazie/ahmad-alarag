@@ -246,3 +246,52 @@ footer {
   fs.writeFileSync(outputPath, html, "utf8");
   console.log(`تم إنشاء أو تحديث صفحة المقال: ${slug}`);
 }
+
+// إنشاء خريطة الموقع تلقائيًا
+const sitemapPath = path.join(__dirname, "../sitemap.xml");
+
+const sitemapUrls = new Set([
+  `${SITE_URL}/`
+]);
+
+// إضافة الصفحات الرئيسية الموجودة فعليًا
+for (const page of [
+  "articles.html",
+  "books.html",
+  "media.html",
+  "certificates.html"
+]) {
+  if (fs.existsSync(path.join(__dirname, "..", page))) {
+    sitemapUrls.add(`${SITE_URL}/${page}`);
+  }
+}
+
+// إضافة المقالات الداخلية المنشورة فقط
+for (const article of articles) {
+  if (!article.title || !article.content || !article.url) continue;
+  if (!article.url.startsWith("/articles/")) continue;
+
+  const slug = article.url
+    .replace(/^\/articles\//, "")
+    .replace(/\/+$/, "");
+
+  if (!/^[a-zA-Z0-9-]+$/.test(slug)) continue;
+
+  const articlePath = path.join(articlesDir, `${slug}.html`);
+
+  if (fs.existsSync(articlePath)) {
+    sitemapUrls.add(`${SITE_URL}/articles/${slug}`);
+  }
+}
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...sitemapUrls].map(url => `  <url>
+    <loc>${url}</loc>
+  </url>`).join("\n")}
+</urlset>
+`;
+
+fs.writeFileSync(sitemapPath, sitemapXml, "utf8");
+
+console.log("تم تحديث خريطة الموقع sitemap.xml بنجاح");
