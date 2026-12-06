@@ -268,8 +268,7 @@ for (const page of [
 
 // إضافة المقالات الداخلية المنشورة فقط
 for (const article of articles) {
-  if (!article.title || !article.content || !article.url) continue;
-  if (!article.url.startsWith("/articles/")) continue;
+  if (!article.title || !article.url) continue;
 
   const slug = article.url
     .replace(/^\/articles\//, "")
