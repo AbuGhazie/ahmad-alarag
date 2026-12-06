@@ -1,9 +1,43 @@
+
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
   <url>
     <loc>https://ahmad-alarag.netlify.app/</loc>
   </url>
   <url>
+    <loc>https://ahmad-alarag.netlify.app/articles.html</loc>
+  </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/elections-israel</loc>
+  </url>
+  <url>
     <loc>https://ahmad-alarag.netlify.app/articles/hokma-almokhayamat</loc>
   </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/algeria-1988-i3lan-alistiqlal</loc>
+  </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/abu-ammar-irth-al-thawra</loc>
+  </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/new-york-message</loc>
+  </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/falastin-allati-la-tukhtasiru-altahawulat</loc>
+  </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/munazamat-al-tahrir-al-falastiniya-shar3iyat-al-tamthil</loc>
+  </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/taqseem-al-ard-wa-lam-yastatee3u-taqseem-al-hawiya-al-falastiniya</loc>
+  </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/min-al-tadamun-al-mu3lan-ila-al-fi3l-al-mulzim</loc>
+  </url>
+  <url>
+    <loc>https://ahmad-alarag.netlify.app/articles/palestine-iran-solidarity-influence</loc>
+  </url>
+
 </urlset>
