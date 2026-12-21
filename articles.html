@@ -327,7 +327,7 @@ function getArticleDate(article) {
 
         return (title + " " + summary + " " + category)
           .toLowerCase()
-          .includes(term);
+        .includes(term);
 }).sort((a, b) => getArticleDate(b) - getArticleDate(a));
 
       container.innerHTML = "";
