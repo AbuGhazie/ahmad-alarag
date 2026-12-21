@@ -52,3 +52,291 @@ footer{text-align:center;color:var(--mute);font-size:15px;padding:0 16px 36px}
 .cover{width:96px;flex:none;border-radius:4px;border:1px solid var(--line);display:block}
 img.th{width:120px;max-width:34%;flex:none;border-radius:6px;border:1px solid var(--line)}
 .cert{display:block;width:100%;max-width:440px;margin-top:12px;border-radius:6px;border:1px solid var(--line)}
+/* =========================================
+   PREMIUM REDESIGN — AHMAD AL-AARAG
+   ========================================= */
+
+:root {
+  --bg: #f7f5ef;
+  --surf: #fffefa;
+  --ink: #192b24;
+  --mute: #66736c;
+  --green: #12382e;
+  --green2: #0b2921;
+  --gold: #ad8740;
+  --goldl: #ddc18a;
+  --red: #963b35;
+  --line: #e5dfd1;
+}
+
+body {
+  font-size: 17px;
+  line-height: 2;
+  letter-spacing: .05px;
+}
+
+header {
+  background: rgba(11, 41, 33, .97);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--gold);
+  box-shadow: 0 5px 25px rgba(0,0,0,.10);
+}
+
+.bar {
+  max-width: 1180px;
+  min-height: 72px;
+  padding-inline: 24px;
+}
+
+.brand {
+  font-size: 25px;
+  letter-spacing: .2px;
+}
+
+nav {
+  gap: 8px;
+}
+
+nav a {
+  font-size: 15px;
+  transition: background .25s, color .25s;
+}
+
+nav a:hover {
+  color: var(--goldl);
+  background: rgba(255,255,255,.08);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 24px 110px;
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(221,193,138,.15), transparent 40%),
+    linear-gradient(125deg, #0b2921, #174b3b 65%, #102f27);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(221,193,138,.18);
+  border-radius: 50%;
+  inset: auto -180px -260px auto;
+  pointer-events: none;
+}
+
+.hero > div {
+  max-width: 1180px;
+  grid-template-columns: 1fr 340px;
+  gap: 70px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1.35;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 2.1;
+  max-width: 620px;
+  color: #e0e5dc;
+}
+
+.pic {
+  width: 320px;
+  height: 370px;
+  border-radius: 180px 180px 12px 12px;
+  border: 3px solid var(--goldl);
+  box-shadow: 0 20px 55px rgba(0,0,0,.28);
+  object-position: center top;
+}
+
+.btn {
+  padding: 13px 30px;
+  border-radius: 5px;
+  background: var(--goldl);
+  transition: transform .25s, background .25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background: #ead3a0;
+}
+
+main {
+  max-width: 1120px;
+  padding: 65px 24px 75px;
+}
+
+details.sec {
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--gold);
+  border-radius: 8px;
+  margin-bottom: 22px;
+  box-shadow: 0 5px 20px rgba(30,45,35,.035);
+  overflow: hidden;
+  transition: box-shadow .25s, border-color .25s;
+}
+
+details.sec:hover {
+  box-shadow: 0 12px 32px rgba(30,45,35,.075);
+}
+
+details.sec[open] {
+  border-inline-start: 4px solid var(--gold);
+}
+
+summary {
+  padding: 23px 28px;
+  min-height: 78px;
+  font-size: 27px;
+  transition: background .25s;
+}
+
+summary:hover {
+  background: rgba(173,135,64,.045);
+}
+
+.body {
+  padding: 15px 30px 32px;
+}
+
+.body p {
+  color: var(--mute);
+  line-height: 2.1;
+  font-size: 17px;
+}
+
+.body h3 {
+  font-size: 23px;
+  color: var(--green);
+  line-height: 1.6;
+}
+
+.item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item p {
+  font-size: 16px;
+}
+
+.meta {
+  color: var(--gold);
+  letter-spacing: .2px;
+  font-size: 14px;
+}
+
+.cover {
+  width: 125px;
+  border-radius: 6px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.10);
+}
+
+img.th {
+  width: 145px;
+  border-radius: 7px;
+}
+
+.cert {
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+
+.lk {
+  color: var(--green);
+  transition: color .2s;
+}
+
+.lk:hover {
+  color: var(--gold);
+}
+
+blockquote {
+  padding: 18px 25px;
+  background: rgba(173,135,64,.055);
+  border-inline-start: 4px solid var(--gold);
+  border-radius: 5px;
+  font-size: 28px;
+}
+
+footer {
+  padding: 35px 20px;
+  background: var(--green2);
+  color: #e8e2d1;
+  border-top: 2px solid var(--gold);
+}
+
+@media (max-width: 640px) {
+  .bar {
+    min-height: 62px;
+    padding-inline: 12px;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+
+  nav a {
+    padding: 9px 10px;
+    font-size: 14px;
+  }
+
+  .hero {
+    padding: 55px 18px 65px;
+  }
+
+  .hero > div {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero h1 {
+    font-size: 47px;
+  }
+
+  .hero p {
+    font-size: 17px;
+  }
+
+  .pic {
+    width: 215px;
+    height: 250px;
+  }
+
+  main {
+    padding: 35px 13px 50px;
+  }
+
+  summary {
+    padding: 17px;
+    font-size: 22px;
+  }
+
+  .body {
+    padding: 12px 17px 25px;
+  }
+
+  .body h3 {
+    font-size: 20px;
+  }
+
+  .cover {
+    width: 85px;
+  }
+
+  img.th {
+    width: 95px;
+  }
+
+  blockquote {
+    font-size: 23px;
+  }
+}
