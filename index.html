@@ -100,16 +100,8 @@ addEventListener("hashchange",go);go()})();
 </>
 <script>
 (async function(){
-function getArticleDate(article){
+function getArticleDate(article) {
   const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
-  const text = String(article.date || article.category || "")
-    .replace(/[٠-٩]/g, digit => arabicDigits.indexOf(digit))
-    .replace(/[ًٌٍَُِّْـ]/g, "")
-    .trim()
-    .split("·")
-    .pop()
-    .trim()
-    .toLowerCase();
 
   const months = {
     "يناير": 0, "كانون الثاني": 0, "january": 0,
@@ -126,26 +118,39 @@ function getArticleDate(article){
     "ديسمبر": 11, "كانون الأول": 11, "december": 11
   };
 
-  const match = text.match(/(\d{1,2})\s+(.+?)\s+(\d{4})/)
-    || text.match(/(.+?)\s+(\d{4})/);
+  function parseDate(value) {
+    const text = String(value || "")
+      .replace(/[٠-٩]/g, digit => arabicDigits.indexOf(digit))
+      .replace(/[ًٌٍَُِّْـ]/g, "")
+      .trim()
+      .split("·")
+      .pop()
+      .trim()
+      .toLowerCase();
 
-  if (!match) return 0;
+    const match = text.match(/(\d{1,2})\s+(.+?)\s+(\d{4})/)
+      || text.match(/(.+?)\s+(\d{4})/);
 
-  let day = 1, monthName, year;
+    if (!match) return 0;
 
-  if (match.length === 4) {
-    day = Number(match[1]);
-    monthName = match[2].trim();
-    year = Number(match[3]);
-  } else {
-    monthName = match[1].trim();
-    year = Number(match[2]);
+    let day = 1, monthName, year;
+
+    if (match.length === 4) {
+      day = Number(match[1]);
+      monthName = match[2].trim();
+      year = Number(match[3]);
+    } else {
+      monthName = match[1].trim();
+      year = Number(match[2]);
+    }
+
+    const month = months[monthName];
+    if (month === undefined || !year) return 0;
+
+    return new Date(year, month, day).getTime();
   }
 
-  const month = months[monthName];
-  if (month === undefined || !year) return 0;
-
-  return new Date(year, month, day).getTime();
+  return parseDate(article.date) || parseDate(article.category);
 }
 var S=[["articles","data/articles.json","articles","مقال"],["books","data/books.json","books","كتاب"],["media","data/media.json","media","عمل إعلامي"]];
 for(var i=0;i<S.length;i++){var id=S[i][0];
