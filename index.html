@@ -99,11 +99,59 @@ if(d){d.open=true;setTimeout(function(){d.scrollIntoView({block:"start"})},0)}}
 addEventListener("hashchange",go);go()})();
 </script>
 <script>
-(async function(){
+(async function(){function getArticleDate(article) {
+  const arabicDigits = "٠١٢٣٤٥٦٧٨٩";
+  const text = String(article.date || article.category || "")
+    .replace(/[٠-٩]/g, digit => arabicDigits.indexOf(digit))
+    .replace(/[ًٌٍَُِّْـ]/g, "")
+    .trim()
+    .split("·")
+    .pop()
+    .trim()
+    .toLowerCase();
+
+  const months = {
+    "يناير": 0, "كانون الثاني": 0, "january": 0,
+    "فبراير": 1, "شباط": 1, "february": 1,
+    "مارس": 2, "آذار": 2, "march": 2,
+    "أبريل": 3, "ابريل": 3, "نيسان": 3, "april": 3,
+    "مايو": 4, "أيار": 4, "may": 4,
+    "يونيو": 5, "حزيران": 5, "june": 5,
+    "يوليو": 6, "تموز": 6, "july": 6,
+    "أغسطس": 7, "اغسطس": 7, "آب": 7, "august": 7,
+    "سبتمبر": 8, "أيلول": 8, "september": 8,
+    "أكتوبر": 9, "اكتوبر": 9, "تشرين الأول": 9, "october": 9,
+    "نوفمبر": 10, "تشرين الثاني": 10, "november": 10,
+    "ديسمبر": 11, "كانون الأول": 11, "december": 11
+  };
+
+  const match = text.match(/(\d{1,2})\s+(.+?)\s+(\d{4})/)
+    || text.match(/(.+?)\s+(\d{4})/);
+
+  if (!match) return 0;
+
+  let day = 1, monthName, year;
+
+  if (match.length === 4) {
+    day = Number(match[1]);
+    monthName = match[2].trim();
+    year = Number(match[3]);
+  } else {
+    monthName = match[1].trim();
+    year = Number(match[2]);
+  }
+
+  const month = months[monthName];
+  if (month === undefined || !year) return 0;
+
+  return new Date(year, month, day).getTime();
+}
 var S=[["articles","data/articles.json","articles","مقال"],["books","data/books.json","books","كتاب"],["media","data/media.json","media","عمل إعلامي"]];
 for(var i=0;i<S.length;i++){var id=S[i][0];
 try{var r=await fetch(S[i][1]);if(!r.ok)continue;
-var list=(await r.json())[S[i][2]];if(!Array.isArray(list)||!list.length)continue;
+var list=(await r.json())[S[i][2]];
+if(!Array.isArray(list)||!list.length)continue;
+if(id==="articles") list.sort(function(a,b){return getArticleDate(b)-getArticleDate(a)});
 var grid=document.querySelector("#"+id+" .cms-cards");if(!grid)continue;
 list.forEach(function(e){if(!e.title)return;
 var it=document.createElement("div");it.className="item"+(e.image?" has-media":"");
