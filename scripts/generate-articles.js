@@ -251,12 +251,12 @@ footer {
 const sitemapPath = path.join(__dirname, "../sitemap.xml");
 
 const sitemapUrls = new Set([
-  `${SITE_URL}/`
+  `${SITE_URL}/`,
+  `${SITE_URL}/articles`
 ]);
 
 // إضافة الصفحات الرئيسية الموجودة فعليًا
 for (const page of [
-  "articles.html",
   "books.html",
   "media.html",
   "certificates.html"
@@ -269,6 +269,7 @@ for (const page of [
 // إضافة المقالات الداخلية المنشورة فقط
 for (const article of articles) {
   if (!article.title || !article.url) continue;
+  if (!article.url.startsWith("/articles/")) continue;
 
   const slug = article.url
     .replace(/^\/articles\//, "")
