@@ -266,7 +266,7 @@ for (const page of [
   }
 }
 
-// إضافة المقالات الداخلية المنشورة فقط
+// إضافة المقالات الداخلية المنشورة من الأرشيف
 for (const article of articles) {
   if (!article.title || !article.url) continue;
   if (!article.url.startsWith("/articles/")) continue;
@@ -279,11 +279,30 @@ for (const article of articles) {
 
   const articlePath = path.join(articlesDir, `${slug}.html`);
 
-  if (fs.existsSync(articlePath)) {
+  if (fs.existsSync(articlePath) && fs.statSync(articlePath).isFile()) {
     sitemapUrls.add(`${SITE_URL}/articles/${slug}`);
   }
 }
 
+// إضافة جميع المقالات اليدوية الموجودة داخل مجلد articles
+if (fs.existsSync(articlesDir)) {
+  const files = fs.readdirSync(articlesDir);
+
+  for (const file of files) {
+    if (!/^[a-zA-Z0-9-]+\.html$/i.test(file)) continue;
+    if (/^(index|404)\.html$/i.test(file)) continue;
+
+    const articlePath = path.join(articlesDir, file);
+
+    if (!fs.statSync(articlePath).isFile()) continue;
+
+    const slug = file.replace(/\.html$/i, "");
+
+    sitemapUrls.add(`${SITE_URL}/articles/${slug}`);
+  }
+}
+
+// إنشاء ملف XML مع منع التكرار
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${[...sitemapUrls].map(url => `  <url>
@@ -294,4 +313,4 @@ ${[...sitemapUrls].map(url => `  <url>
 
 fs.writeFileSync(sitemapPath, sitemapXml, "utf8");
 
-console.log("تم تحديث خريطة الموقع sitemap.xml بنجاح");
+console.log(`تم تحديث خريطة الموقع sitemap.xml بنجاح، وعدد الروابط: ${sitemapUrls.size}`);
